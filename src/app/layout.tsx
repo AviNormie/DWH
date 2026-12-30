@@ -8,6 +8,10 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from 'sonner';
 import type { Metadata } from 'next';
+import Script from 'next/script';
+
+// Microsoft Clarity project ID (public). Set in Vercel env; tracking is off when unset.
+const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 
 // ✅ SEO metadata (auto injects into <head>)
 export const metadata: Metadata = {
@@ -101,6 +105,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Analytics />
         <SpeedInsights />
+        {clarityId && (
+          <Script id="ms-clarity" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});`}
+          </Script>
+        )}
       </body>
     </html>
   );

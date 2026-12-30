@@ -6,6 +6,7 @@ import { CartItem } from '@/hooks/useCart';
 import Image from 'next/image';
 import QRCode from 'qrcode';
 import axios from 'axios';
+import { clarityEvent } from '@/lib/clarity';
 
 interface UPIPaymentProps {
   cartItems: CartItem[];
@@ -210,7 +211,8 @@ export default function UPIPayment({
             orderId: response.data.order?.orderId,
             totalAmount: response.data.order?.totalAmount
           });
-          
+          clarityEvent('order_placed');
+
           // ✅ CLEAR CART AFTER SUCCESSFUL ORDER
           await clearCart();
           

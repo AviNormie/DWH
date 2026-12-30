@@ -16,5 +16,6 @@ export const viewport = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // Mask everything under /admin in Clarity recordings (customer names, phones, addresses).
+  return <div className="contents" data-clarity-mask="true">{children}</div>;
 }

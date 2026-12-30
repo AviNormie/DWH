@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 import axios from 'axios';
+import { clarityEvent } from '@/lib/clarity';
 
 interface Pricing {
   quantity: number;
@@ -102,7 +103,8 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       console.log('Cart payload:', payload); // Debug log
       const response = await axios.post('/api/cart', payload);
       console.log('Cart API response:', response.data); // Debug log
-      
+      clarityEvent('add_to_cart');
+
       // Only refresh cart after successful addition
       await fetchCart();
     } catch (error) {

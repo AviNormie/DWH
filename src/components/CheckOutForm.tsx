@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import { CartItem } from '@/hooks/useCart';
 import Image from 'next/image';
 import axios from 'axios';
+import { clarityEvent } from '@/lib/clarity';
 
 export interface ShippingAddress {
   fullName: string;
@@ -291,6 +292,7 @@ export default function CheckoutForm({
           orderId: result.order?.orderId,
           totalAmount: result.order?.totalAmount
         });
+        clarityEvent('order_placed');
 
         // ✅ CLEAR CART AFTER SUCCESSFUL COD ORDER
         await clearCart();

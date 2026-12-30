@@ -6,6 +6,7 @@ import React, { useState, useMemo } from 'react';
 import { Heart, Phone, Mail, MapPin, Send, User, Package, Hash, MessageSquare, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { useProductsWithDisplayNames } from '@/hooks/useProducts';
 import Image from 'next/image';
+import { clarityEvent } from '@/lib/clarity';
 
 // Type definitions (same as before)
 interface FormData {
@@ -235,6 +236,7 @@ export function EnquiryForm() {
       const result = await response.json();
 
       if (result.success) {
+        clarityEvent('enquiry_submitted');
         setSubmitStatus('success');
         setFormData({
           name: '',
